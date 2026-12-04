@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222 30% 3%;
+  --foreground: 200 30% 95%;
+  --card: 222 26% 5%;
+  --card-foreground: 200 30% 95%;
+  --popover: 222 28% 6%;
+  --popover-foreground: 200 30% 95%;
+  --primary: 187 100% 47%;
+  --primary-foreground: 222 40% 4%;
+  --secondary: 222 22% 9%;
+  --secondary-foreground: 200 30% 92%;
+  --muted: 222 20% 9%;
+  --muted-foreground: 215 14% 62%;
+  --accent: 310 90% 62%;
+  --accent-foreground: 222 40% 4%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 200 30% 13%;
+  --input: 200 30% 13%;
+  --ring: 187 100% 47%;
+  --radius: 0.65rem;
+  --chart-1: 187 100% 47%;
+  --chart-2: 310 90% 62%;
+  --chart-3: 200 90% 60%;
+  --chart-4: 265 90% 66%;
+  --chart-5: 160 84% 45%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(900px 480px at 15% -10%, rgba(34, 211, 238, 0.07), transparent 60%),
+      radial-gradient(900px 480px at 85% -10%, rgba(232, 121, 249, 0.06), transparent 60%),
+      radial-gradient(1200px 700px at 50% 110%, rgba(34, 211, 238, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  ::selection {
+    background: rgba(34, 211, 238, 0.35);
+  }
+}
+
+.font-display {
+  font-family: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.55), 0 0 42px rgba(34, 211, 238, 0.22);
+}
+.text-glow-magenta {
+  text-shadow: 0 0 18px rgba(232, 121, 249, 0.5), 0 0 42px rgba(232, 121, 249, 0.2);
+}
+
+.logo-glow {
+  filter: drop-shadow(0 0 22px rgba(34, 211, 238, 0.45)) drop-shadow(0 0 55px rgba(232, 121, 249, 0.25));
+}
+
+.panel {
+  @apply rounded-xl border border-border bg-card/70 backdrop-blur;
+}
+
+.btn-neon {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground transition-all duration-200;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.btn-neon:hover {
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  filter: brightness(1.06);
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.18); border-radius: 8px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+.animate-glow-pulse { animation: glow-pulse 3.2s ease-in-out infinite; }
+
+@keyframes blink-caret { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.animate-blink { animation: blink-caret 1s step-end infinite; }
+
+.r3x-prose :is(p, ul, ol, h1, h2, h3, h4, pre, blockquote) { margin: 0.35em 0; }
+.r3x-prose :first-child { margin-top: 0; }
+.r3x-prose :last-child { margin-bottom: 0; }
+.r3x-prose ul { list-style: disc; padding-left: 1.2em; }
+.r3x-prose ol { list-style: decimal; padding-left: 1.2em; }
+.r3x-prose pre {
+  background: rgba(34, 211, 238, 0.06);
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+.r3x-prose code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.9em;
+  background: rgba(34, 211, 238, 0.08);
+  padding: 0.1em 0.3em;
+  border-radius: 0.3em;
+}
+.r3x-prose pre code { background: transparent; padding: 0; }
+.r3x-prose a { color: hsl(var(--primary)); text-decoration: underline; }
+.r3x-prose strong { color: hsl(var(--foreground)); }
+.r3x-prose h2 {
+  margin-top: 1.7em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: hsl(var(--foreground));
+}
+.r3x-prose h3 {
+  margin-top: 1.4em;
+  font-size: 1rem;
+  font-weight: 600;
+  color: hsl(var(--foreground));
+}
+.r3x-prose li { margin: 0.3em 0; }
+.r3x-prose blockquote {
+  border-left: 2px solid hsl(var(--primary) / 0.5);
+  padding-left: 0.9rem;
+  color: hsl(var(--muted-foreground));
+}
+.r3x-prose hr { border-color: hsl(var(--border)); margin: 2em 0; }
+
+/* Mobile WebView hardening */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+/* Bottom composer: clears the mobile tab bar + home-indicator inset */
+.composer-safe { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 768px) {
+  .composer-safe { padding-bottom: 1rem; }
+}
+
+/* No text selection on app chrome (buttons, headers, sidebars, icons) — prose stays selectable */
+button,
+header,
+aside,
+nav,
+svg,
+.no-select {
+  -webkit-user-select: none;
+  user-select: none;
+}

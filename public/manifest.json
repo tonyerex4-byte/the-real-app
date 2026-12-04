@@ -1,0 +1,17 @@
+{
+  "name": "R3X Chat — Futuristic AI Companion",
+  "short_name": "R3X Chat",
+  "description": "A professional, futuristic AI companion. Ask R3X anything — ideas, explanations, writing, code.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#05070a",
+  "theme_color": "#05070a",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "tx_ref": {
+      "type": "string"
+    },
+    "transaction_id": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "3months",
+        "1year",
+        "lifetime"
+      ]
+    },
+    "currency": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "failed"
+      ]
+    },
+    "activated_until": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "name": "PremiumPass"
+}

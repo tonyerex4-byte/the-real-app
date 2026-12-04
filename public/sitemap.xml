@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://rexai.base44.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://rexai.base44.app/guides</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://rexai.base44.app/guides/what-an-ai-assistant-actually-is</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/how-to-write-a-prompt-that-works</loc><lastmod>2026-11-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/ai-terms-in-plain-english</loc><lastmod>2026-10-28</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/studying-with-ai-without-cheating-yourself</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/practical-ai-for-small-businesses</loc><lastmod>2026-10-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/an-editing-workflow-for-ai-assisted-writing</loc><lastmod>2026-10-26</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/writing-image-prompts-that-come-out-right</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/scripting-for-ai-voice-and-music</loc><lastmod>2026-10-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/what-happens-to-what-you-type</loc><lastmod>2026-11-05</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/guides/self-hosted-versus-cloud-ai</loc><lastmod>2026-10-20</lastmod><priority>0.8</priority></url>
+  <url><loc>https://rexai.base44.app/docs</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rexai.base44.app/faq</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://rexai.base44.app/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://rexai.base44.app/contact</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://rexai.base44.app/privacy</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://rexai.base44.app/terms</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+</urlset>

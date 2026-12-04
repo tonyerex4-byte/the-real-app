@@ -1,0 +1,14 @@
+{
+  "appId": "com.rexai.chat",
+  "appName": "R3X Chat",
+  "type": "project",
+  "webDir": "dist",
+  "server": {
+    "url": "https://rexai.base44.app",
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

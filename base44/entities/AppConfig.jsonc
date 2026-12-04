@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "daily_free_limit": {
+      "type": "number"
+    },
+    "ollama_model": {
+      "type": "string"
+    },
+    "chat_system_prompt": {
+      "type": "string"
+    },
+    "maintenance_notice": {
+      "type": "string"
+    }
+  },
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "name": "AppConfig"
+}
