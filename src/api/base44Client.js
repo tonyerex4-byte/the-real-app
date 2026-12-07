@@ -1,12 +1,20 @@
-import { createClient } from '@base44/sdk';
-import { appParams } from '@/lib/app-params';
+const chatProxy = {
+  functions: {
+    invoke: async (_name, payload = {}) => {
+      const messages = [
+        ...(Array.isArray(payload.history) ? payload.history : []),
+        ...(payload.message ? [{ role: 'user', content: payload.message }] : []),
+      ];
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ messages }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Chat request failed');
+      return { data };
+    },
+  },
+};
 
-const { appId, token, functionsVersion, appBaseUrl } = appParams;
-
-export const base44 = createClient({
-  appId,
-  token,
-  functionsVersion,
-  serverUrl: '',
-  appBaseUrl
-});
+export const base44 = chatProxy;
