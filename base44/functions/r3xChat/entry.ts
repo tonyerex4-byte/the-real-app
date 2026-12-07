@@ -31,6 +31,15 @@ export default async function(req) {
       // Config unavailable — the defaults below keep R3X answering.
     }
 
+    // Maintenance mode — block chat when the admin has set a maintenance notice.
+    const maintenanceNotice = String(config.maintenance_notice || '').trim();
+    if (maintenanceNotice) {
+      return Response.json(
+        { error: 'maintenance', message: maintenanceNotice },
+        { status: 503 }
+      );
+    }
+
     const llmMessages = [
       { role: 'system', content: config.chat_system_prompt || DEFAULT_PROMPT },
       ...history,
@@ -81,7 +90,7 @@ export default async function(req) {
             parts: [{ text: m.content }],
           }));
         const res = await fetch(
-          'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent',
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
           {
             method: 'POST',
             headers: {
@@ -110,6 +119,9 @@ export default async function(req) {
             reply = text;
             provider = 'gemini';
           }
+        } else {
+          const errBody = await res.json().catch(() => ({}));
+          console.error('Gemini API error:', res.status, errBody.error?.message || errBody);
         }
       } catch (e) {
         // Gemini unreachable — fall back below so the app stays reliable.
